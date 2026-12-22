@@ -53,17 +53,14 @@ input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14
 .est[data-s="4"]{background:#F1F1F1;border-color:#D5D5D5;color:#666}
 .side .est{font-size:15px;min-height:46px;margin-top:16px}
 .sel{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);min-height:48px}
-.kpis{grid-template-columns:repeat(6,minmax(0,1fr))!important}
 .kpi{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;color:var(--ink);min-height:44px}
-.kpi:hover{border-color:var(--teal)}
-.kpi:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .kpi.on{background:var(--dark);border-color:var(--dark);color:#fff}
 .kpi.on span{color:#BFE3E6}
-.kpi i{display:inline-block;width:10px;height:10px;border-radius:99px;margin-right:6px;vertical-align:1px}
+
 .kpi b{display:block;font-size:30px;font-weight:800;line-height:1.05}
-.kpi span{font-size:14px;color:var(--soft);white-space:nowrap}
+.kpi span{font-size:14px;color:var(--soft)}
 .panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
-.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:14px;align-items:end}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:end}
 .flt span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 .seg{display:flex;background:var(--tint);border-radius:12px;padding:4px;gap:4px}
 .seg button{flex:1;border:0;background:transparent;color:var(--ink);border-radius:9px;min-height:40px;font-size:15px}
@@ -100,8 +97,8 @@ td .ml{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dl dd{font-weight:600}
 .side .btn{width:100%;margin-top:20px}
 footer{text-align:center;font-size:13px;color:var(--soft);padding:18px 20px 30px}
-@media(max-width:900px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.filters{grid-template-columns:minmax(0,1fr)}.lg-help{height:32px}.lg-me img{height:32px}.who .nmw{display:none}.head .acts{margin-left:0;width:100%}.head .acts .btn{flex:1}.res .msg{margin-left:0;width:100%}
+@media(max-width:900px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.filters{grid-template-columns:minmax(0,1fr)}.lg-help{height:32px}.lg-me img{height:32px}.who .nmw{display:none}.head .acts{margin-left:0;width:100%}.head .acts .btn{flex:1}.res .msg{margin-left:0;width:100%}
 table{font-size:13px;min-width:0;table-layout:auto}.tblwrap{min-height:0}.stack colgroup{display:none}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--soft);font-size:12px}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -194,13 +191,13 @@ function save(){try{window.claude?.hot?.snapshot(()=>({st,q,in:!$("app").hidden}
 
 function kpis(){
  const c=f=>people.filter(f).length;
- const DOT=["#E8A23A","#00838F","#5560C8","#2E9E5B","#9AA3A6"];
- const k=[["","Todos",people.length,""],...ES.map((t,i)=>[String(i),t,c(p=>es(p.id)===i),DOT[i]])];
- $("kpis").innerHTML=k.map(([v,t,n,col])=>`<button class="kpi${st.es===v?" on":""}" data-es="${v}" aria-pressed="${st.es===v}"><b>${n}</b><span>${col?`<i style="background:${col}"></i>`:""}${t}</span></button>`).join("");
+ const k=[[people.length,"postulantes en total",1],[c(p=>es(p.id)===0),"sin contactar"],[c(p=>es(p.id)===1||es(p.id)===2),"contactados o esperando respuesta"],[c(p=>es(p.id)===3),"contratados"]];
+ $("kpis").innerHTML=k.map(([n,t,d])=>`<div class="kpi${d?" on":""}"><b>${n}</b><span>${t}</span></div>`).join("");
 }
 function draw(){
- $("filters").innerHTML=F.map(f=>`<div class="flt"><span>${f.l}</span><div class="seg" role="group" aria-label="${f.l}">${[["","Todos"],["Sí","Sí"],["No","No"]].map(([v,t])=>`<button data-k="${f.k}" data-v="${v}" class="${st[f.k]===v?"on":""}" aria-pressed="${st[f.k]===v}">${t}</button>`).join("")}</div></div>`).join("")+`<div class="flt"><span>Buscar</span><input id="q" type="search" placeholder="Nombre, país o ciudad" value="${esc(q)}"></div>`;
+ $("filters").innerHTML=F.map(f=>`<div class="flt"><span>${f.l}</span><div class="seg" role="group" aria-label="${f.l}">${[["","Todos"],["Sí","Sí"],["No","No"]].map(([v,t])=>`<button data-k="${f.k}" data-v="${v}" class="${st[f.k]===v?"on":""}" aria-pressed="${st[f.k]===v}">${t}</button>`).join("")}</div></div>`).join("")+`<div class="flt"><span>Estado</span><select class="sel" id="fes"><option value="">Todos</option>${ES.map((t,i)=>`<option value="${i}"${st.es===String(i)?" selected":""}>${t}</option>`).join("")}</select></div>`+`<div class="flt"><span>Buscar</span><input id="q" type="search" placeholder="Nombre, país o ciudad" value="${esc(q)}"></div>`;
  $("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();rows();save()});
+ $("fes").addEventListener("change",e=>{st={...st,es:e.target.value};rows();save()});
  rows();save();
 }
 function rows(){
@@ -220,7 +217,6 @@ function detail(id){
 function close(){$("shade").hidden=true;rows();const r=document.querySelector(`tr[data-id="${open}"]`);open=null;r?.focus()}
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");
- if(b&&"es" in b.dataset){st={...st,es:b.dataset.es};kpis();rows();save();return}
  if(b?.dataset.k){st={...st,[b.dataset.k]:b.dataset.v};draw();return}
  if(e.target.closest("select"))return;
  const r=e.target.closest("tbody tr[data-id]");if(r)detail(+r.dataset.id);
