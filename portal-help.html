@@ -66,7 +66,8 @@ input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14
 .flt span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 .seg{display:flex;background:var(--tint);border-radius:12px;padding:4px;gap:4px}
 .seg button{flex:1;border:0;background:transparent;color:var(--ink);border-radius:9px;min-height:40px;font-size:15px}
-.seg button.on{background:#fff;color:var(--teal);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.seg button.on{background:var(--teal);color:#fff;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.seg button:not(.on):hover{background:var(--tint)}
 .res{display:flex;align-items:center;gap:10px;margin:18px 0 8px;flex-wrap:wrap}
 .res .n{font-size:26px;font-weight:800;color:var(--teal)}
 .res .t{color:var(--soft)}
