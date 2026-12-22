@@ -16,14 +16,14 @@ h1,h2,h3{margin:0;line-height:1.1}
 button{font:inherit;cursor:pointer}
 .demo{background:var(--dark);color:var(--accent);text-align:center;font-size:13px;font-weight:600;padding:7px 12px}
 .bar{background:#fff;border-bottom:1px solid var(--line)}
-.bar .in{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.bar .in{max-width:1440px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
 .lg-help{height:40px}
 .lg-me{display:flex;margin-left:auto}
 .lg-me img{height:40px}
 .who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
 .who b{color:var(--ink)}
 .out{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;min-height:40px;font-size:14px;font-weight:600}
-main{max-width:1240px;margin:0 auto;padding:26px 20px 48px}
+main{max-width:1440px;margin:0 auto;padding:26px 20px 48px}
 /* login */
 .login{min-height:calc(100vh - 140px);display:grid;place-items:center;padding:30px 20px;background:linear-gradient(180deg,var(--tint),var(--bg))}
 .lcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;width:100%;max-width:420px;box-shadow:0 18px 40px rgba(11,47,56,.10)}
@@ -45,7 +45,7 @@ input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14
 .head p{margin:6px 0 0;color:var(--soft)}
 .head .acts{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
-.est{width:100%;min-height:38px;padding:6px 8px;border-radius:10px;font-size:13px;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.est{width:100%;min-height:38px;padding:6px 6px;white-space:nowrap;border-radius:10px;font-size:13px;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
 .est[data-s="0"]{background:#FFF4E5;border-color:#F3C98B;color:#8A4B00}
 .est[data-s="1"]{background:var(--tint);border-color:#9ED6DB;color:var(--teal)}
 .est[data-s="2"]{background:#EEF0FF;border-color:#C6CCF5;color:#3B44A0}
@@ -69,9 +69,9 @@ input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14
 .res .t{color:var(--soft)}
 .res .msg{margin-left:auto;font-size:14px;color:var(--soft)}
 .scroll{overflow-x:auto}
-table{width:100%;min-width:1120px;border-collapse:collapse;font-size:14px;table-layout:fixed}
+table{width:100%;min-width:1240px;border-collapse:collapse;font-size:14px;table-layout:fixed}
 .tblwrap{min-height:560px}
-td{overflow-wrap:anywhere}
+td{overflow-wrap:break-word;word-break:normal;hyphens:none}
 th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 tbody tr{cursor:pointer}
@@ -141,8 +141,8 @@ table{font-size:13px;min-width:0;table-layout:auto}.tblwrap{min-height:0}.stack 
     <div class="res"><span class="n" id="count">0</span><span class="t" id="ctext">postulantes</span><span class="msg" id="msg">Toca un postulante para ver sus datos.</span></div>
     <div class="scroll tblwrap">
       <table class="stack" id="tbl">
-        <colgroup><col style="width:13%"><col style="width:19%"><col style="width:9%"><col style="width:11%"><col style="width:9%"><col style="width:5%"><col style="width:8%"><col style="width:10%"><col style="width:6%"><col style="width:10%"></colgroup>
-        <thead><tr><th>Postulante</th><th>Contacto</th><th>Nacionalidad</th><th>Universidad</th><th>EUNACOM</th><th>Edad</th><th>Ciudad</th><th>Turnos</th><th>Postuló</th><th>Estado</th></tr></thead>
+        <colgroup><col style="width:14%"><col style="width:19%"><col style="width:9%"><col style="width:12%"><col style="width:10%"><col style="width:10%"><col style="width:11%"><col style="width:15%"></colgroup>
+        <thead><tr><th>Postulante</th><th>Contacto</th><th>Nacionalidad</th><th>Universidad</th><th>EUNACOM</th><th>Ciudad</th><th>Turnos</th><th>Estado</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -203,7 +203,7 @@ function rows(){
  const L=list();
  $("count").textContent=L.length;
  $("ctext").textContent=L.length===1?"postulante":"postulantes";
- $("rows").innerHTML=L.length?L.map(p=>`<tr tabindex="0" data-id="${p.id}"><td><div class="nm">${esc(p.n)}${p.nuevo?'<span class="new">Nuevo</span>':""}</div></td><td><div class="ml">${esc(p.mail)}</div><div class="m">${esc(p.tel)}</div></td><td>${esc(p.nac)}<div class="m">${esc(p.pais)}</div></td><td>${esc(p.uni)}</td><td><span class="pill ${p.eu==="Sí"?"si":"no"}">${p.eu==="Sí"?"Rendido":"No"}</span>${p.cuando?`<div class="m">Lo da: ${esc(p.cuando)}</div>`:""}</td><td>${p.edad}</td><td>${esc(p.ciudad)}</td><td>${esc(p.tur)}</td><td>${esc(p.fecha)}</td><td>${sel(p)}</td></tr>`).join(""):`<tr><td colspan="10" class="empty">Nadie cumple esta combinación todavía.</td></tr>`;
+ $("rows").innerHTML=L.length?L.map(p=>`<tr tabindex="0" data-id="${p.id}"><td><div class="nm">${esc(p.n)}${p.nuevo?'<span class="new">Nuevo</span>':""}</div><div class="m">${p.edad} años · postuló el ${esc(p.fecha)}</div></td><td><div class="ml">${esc(p.mail)}</div><div class="m">${esc(p.tel)}</div></td><td>${esc(p.nac)}<div class="m">${esc(p.pais)}</div></td><td>${esc(p.uni)}</td><td><span class="pill ${p.eu==="Sí"?"si":"no"}">${p.eu==="Sí"?"Rendido":"No"}</span>${p.cuando?`<div class="m">Lo da: ${esc(p.cuando)}</div>`:""}</td><td>${esc(p.ciudad)}</td><td>${esc(p.tur)}</td><td>${sel(p)}</td></tr>`).join(""):`<tr><td colspan="8" class="empty">Nadie cumple esta combinación todavía.</td></tr>`;
 }
 function detail(id){
  const p=people[id];open=id;
