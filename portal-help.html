@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portal de postulantes Mi Eunacom y Help</title>
-<meta name="claude:search" content="Demo del portal de postulantes entre Help Rescate y Mi Eunacom, con datos de ejemplo. Help entra con usuario y contraseña, ve a los médicos que postularon, los filtra por médico extranjero, tiene EUNACOM y estado de contacto, marca a quién contactó, abre el detalle de cada uno y descarga la lista. Página en tonos turquesa con tabla de postulantes.">
+<meta name="claude:search" content="Demo del portal de postulantes entre Help Rescate y Mi Eunacom, con datos de ejemplo. Help entra con usuario y contraseña, ve a los médicos que postularon, los filtra por médico extranjero, EUNACOM aprobado y estado de contacto, marca a quién contactó, abre el detalle de cada uno y descarga la lista. Página en tonos turquesa con tabla de postulantes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -48,9 +48,8 @@ input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14
 .est{width:100%;min-height:38px;padding:6px 6px;white-space:nowrap;border-radius:10px;font-size:13px;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
 .est[data-s="0"]{background:#FFF4E5;border-color:#F3C98B;color:#8A4B00}
 .est[data-s="1"]{background:var(--tint);border-color:#9ED6DB;color:var(--teal)}
-.est[data-s="2"]{background:#EEF0FF;border-color:#C6CCF5;color:#3B44A0}
-.est[data-s="3"]{background:#E3F6EA;border-color:#9FD9B3;color:#17703B}
-.est[data-s="4"]{background:#F1F1F1;border-color:#D5D5D5;color:#666}
+.est[data-s="2"]{background:#E3F6EA;border-color:#9FD9B3;color:#17703B}
+.est[data-s="3"]{background:#F1F1F1;border-color:#D5D5D5;color:#666}
 .side .est{font-size:15px;min-height:46px;margin-top:16px}
 .sel{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);min-height:48px}
 .kpi{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;color:var(--ink);min-height:44px}
@@ -60,6 +59,7 @@ input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14
 .kpi b{display:block;font-size:30px;font-weight:800;line-height:1.05}
 .kpi span{font-size:14px;color:var(--soft)}
 .panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.fh{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--ink)}
 .filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:end}
 .flt span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 .seg{display:flex;background:var(--tint);border-radius:12px;padding:4px;gap:4px}
@@ -70,13 +70,13 @@ input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14
 .res .t{color:var(--soft)}
 .res .msg{margin-left:auto;font-size:14px;color:var(--soft)}
 .scroll{overflow-x:auto}
-table{width:100%;min-width:1360px;border-collapse:collapse;font-size:14px;table-layout:fixed}
+table{width:100%;min-width:1460px;border-collapse:collapse;font-size:14px;table-layout:fixed}
 .tblwrap{min-height:560px}
 td{overflow-wrap:break-word;word-break:normal;hyphens:none}
-th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:10px;border-bottom:1px solid var(--line);white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;vertical-align:bottom;line-height:1.3}
 td{padding:0 10px;border-bottom:1px solid var(--line);vertical-align:middle;height:76px}
 td .c2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.35}
-td .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+td .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.3}
 td.fe .new{margin:4px 0 0;display:block;width:max-content}
 tbody tr{cursor:pointer}
 tbody tr:hover{background:var(--bg)}
@@ -141,12 +141,13 @@ table{font-size:13px;min-width:0;table-layout:auto}.tblwrap{min-height:0}.stack 
   </div>
   <div class="kpis" id="kpis"></div>
   <div class="panel">
+    <p class="fh">Filtros rápidos</p>
     <div class="filters" id="filters"></div>
     <div class="res"><span class="n" id="count">0</span><span class="t" id="ctext">postulantes</span><span class="msg" id="msg">Toca un postulante para ver sus datos.</span></div>
     <div class="scroll tblwrap">
       <table class="stack" id="tbl">
-        <colgroup><col style="width:7%"><col style="width:14%"><col style="width:15.5%"><col style="width:8%"><col style="width:12%"><col style="width:12%"><col style="width:9%"><col style="width:9%"><col style="width:13.5%"></colgroup>
-        <thead><tr><th>Postuló</th><th>Nombre</th><th>Contacto</th><th>País</th><th>Universidad</th><th>¿Tiene EUNACOM?</th><th>Ciudad</th><th>Turnos</th><th>Estado</th></tr></thead>
+        <colgroup><col style="width:6%"><col style="width:14%"><col style="width:4.5%"><col style="width:14%"><col style="width:7%"><col style="width:12%"><col style="width:11%"><col style="width:8%"><col style="width:10.5%"><col style="width:13%"></colgroup>
+        <thead><tr><th>Postuló</th><th>Nombre</th><th>Edad</th><th>Contacto</th><th>País</th><th>Universidad</th><th>¿EUNACOM aprobado?</th><th>Ciudad</th><th>Turnos</th><th>Estado</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -177,12 +178,12 @@ const people=[
 
 const F=[
  {k:"ext",l:"¿Médico extranjero?",t:p=>p.nac==="Extranjera"?"Sí":"No"},
- {k:"eu",l:"¿Tiene EUNACOM?",t:p=>p.eu}
+ {k:"eu",l:"¿EUNACOM aprobado?",t:p=>p.eu}
 ];
 let st={ext:"",eu:"",es:""},q="",open=null;
-const ES=["Sin contactar","Contactado","Esperando respuesta","Contratado","Descartado"];
-const KEY="help-portal-estados";
-let est={2:1,3:2,4:1,5:3,7:4,9:2,12:1};
+const ES=["Sin contactar","En seguimiento","Contratado","Descartado"];
+const KEY="help-portal-estados-v3";
+let est={2:1,3:1,4:1,5:2,7:3,9:1,12:1};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)est=s}catch(e){}
 const es=id=>est[id]|0;
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(est))}catch(e){}}
@@ -194,7 +195,7 @@ function save(){try{window.claude?.hot?.snapshot(()=>({st,q,in:!$("app").hidden}
 
 function kpis(){
  const c=f=>people.filter(f).length;
- const k=[[people.length,"postulantes en total",1],[c(p=>es(p.id)===0),"sin contactar"],[c(p=>es(p.id)===1||es(p.id)===2),"contactados o esperando respuesta"],[c(p=>es(p.id)===3),"contratados"]];
+ const k=[[people.length,"postulantes en total",1],[c(p=>es(p.id)===0),"sin contactar"],[c(p=>es(p.id)===1),"en seguimiento"],[c(p=>es(p.id)===2),"contratados"]];
  $("kpis").innerHTML=k.map(([n,t,d])=>`<div class="kpi${d?" on":""}"><b>${n}</b><span>${t}</span></div>`).join("");
 }
 function draw(){
@@ -207,13 +208,13 @@ function rows(){
  const L=list();
  $("count").textContent=L.length;
  $("ctext").textContent=L.length===1?"postulante":"postulantes";
- $("rows").innerHTML=L.length?L.map(p=>`<tr tabindex="0" data-id="${p.id}"><td class="fe">${esc(p.fecha)}${p.nuevo?'<span class="new">Nuevo</span>':""}</td><td><div class="nm" title="${esc(p.n)}">${esc(p.n)}</div><div class="m">${p.edad} años</div></td><td><div class="ml">${esc(p.mail)}</div><div class="m">${esc(p.tel)}</div></td><td><div class="c2">${esc(p.pais)}</div></td><td><div class="c2" title="${esc(p.uni)}">${esc(p.uni)}</div></td><td><span class="pill ${p.eu==="Sí"?"si":"no"}">${p.eu}</span></td><td><div class="c2">${esc(p.ciudad)}</div></td><td><div class="c2" title="${esc(p.tur)}">${esc(p.tur)}</div></td><td>${sel(p)}</td></tr>`).join(""):`<tr><td colspan="9" class="empty">Nadie cumple esta combinación todavía.</td></tr>`;
+ $("rows").innerHTML=L.length?L.map(p=>`<tr tabindex="0" data-id="${p.id}"><td class="fe">${esc(p.fecha)}</td><td><div class="nm" title="${esc(p.n)}">${esc(p.n)}</div></td><td>${p.edad}</td><td><div class="ml">${esc(p.mail)}</div><div class="m">${esc(p.tel)}</div></td><td><div class="c2">${esc(p.pais)}</div></td><td><div class="c2" title="${esc(p.uni)}">${esc(p.uni)}</div></td><td>${p.eu}</td><td><div class="c2">${esc(p.ciudad)}</div></td><td><div class="c2" title="${esc(p.tur)}">${esc(p.tur)}</div></td><td>${sel(p)}</td></tr>`).join(""):`<tr><td colspan="10" class="empty">Nadie cumple esta combinación todavía.</td></tr>`;
 }
 function detail(id){
  const p=people[id];open=id;
  $("side").innerHTML=`<div class="top"><div><h2 id="dn">${esc(p.n)}</h2><div class="m" style="color:var(--soft);margin-top:4px">Postuló el ${esc(p.fecha)}</div></div><button class="x" id="cls" aria-label="Cerrar">×</button></div>
  ${sel(p)}
- <dl class="dl">${[["Correo",p.mail],["Teléfono",p.tel],["País",p.pais],["Universidad",p.uni],["¿Tiene EUNACOM?",p.eu],...(p.cuando?[["Piensa rendirlo",p.cuando]]:[]),["Edad",p.edad+" años"],["Ciudad",p.ciudad],["Turnos que puede tomar",p.tur]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`;
+ <dl class="dl">${[["Correo",p.mail],["Teléfono",p.tel],["País",p.pais],["Universidad",p.uni],["¿EUNACOM aprobado?",p.eu],...(p.cuando?[["Piensa rendirlo",p.cuando]]:[]),["Edad",p.edad+" años"],["Ciudad",p.ciudad],["Turnos que puede tomar",p.tur]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`;
  $("shade").hidden=false;$("cls").focus();
  $("cls").onclick=close;
 }
@@ -239,11 +240,11 @@ document.addEventListener("keydown",e=>{
 function enter(){$("login").hidden=true;$("app").hidden=false;$("who").hidden=false;kpis();draw()}
 $("lform").addEventListener("submit",e=>{e.preventDefault();enter()});
 $("out").addEventListener("click",()=>{$("app").hidden=true;$("who").hidden=true;$("login").hidden=false;save()});
-const tsv=()=>[["Postuló","Nombre","Correo","Teléfono","País","Universidad","¿Tiene EUNACOM?","Piensa rendirlo","Edad","Ciudad","Turnos","Estado"],...list().map(p=>[p.fecha,p.n,p.mail,p.tel,p.pais,p.uni,p.eu,p.cuando,p.edad,p.ciudad,p.tur,ES[es(p.id)]])].map(r=>r.join("\t")).join("\n");
+const tsv=()=>[["Postuló","Nombre","Correo","Teléfono","País","Universidad","¿EUNACOM aprobado?","Piensa rendirlo","Edad","Ciudad","Turnos","Estado"],...list().map(p=>[p.fecha,p.n,p.mail,p.tel,p.pais,p.uni,p.eu,p.cuando,p.edad,p.ciudad,p.tur,ES[es(p.id)]])].map(r=>r.join("\t")).join("\n");
 $("dl").addEventListener("click",()=>{
  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+tsv().replace(/\t/g,";")],{type:"text/csv;charset=utf-8"}));a.download="postulantes-help.csv";document.body.appendChild(a);a.click();a.remove();$("msg").textContent="Descargando la lista filtrada."}catch(e){$("msg").textContent="En el portal real, este botón descarga la lista en Excel."}
 });
-addEventListener("claude:export",e=>e.detail.setRows("#tbl",list().map(p=>({"Postuló":p.fecha,Nombre:p.n,Correo:p.mail,"Teléfono":p.tel,"País":p.pais,"¿Tiene EUNACOM?":p.eu,Edad:p.edad,Ciudad:p.ciudad,Turnos:p.tur,Estado:ES[es(p.id)]}))));
+addEventListener("claude:export",e=>e.detail.setRows("#tbl",list().map(p=>({"Postuló":p.fecha,Nombre:p.n,Correo:p.mail,"Teléfono":p.tel,"País":p.pais,"¿EUNACOM aprobado?":p.eu,Edad:p.edad,Ciudad:p.ciudad,Turnos:p.tur,Estado:ES[es(p.id)]}))));
 const go=d=>{if(d&&d.st)st={es:"",...d.st};if(d&&d.q)q=d.q;if(d&&d.in)enter()};
 window.claude?.hot?.ready?window.claude.hot.ready(go):go(window.claude?.hot?.data??{});
 }
