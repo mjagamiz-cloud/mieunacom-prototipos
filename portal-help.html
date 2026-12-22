@@ -217,7 +217,7 @@ function rows(){
 }
 function detail(id){
  const p=people[id];open=id;
- $("side").innerHTML=`<div class="top"><div><h2 id="dn">${esc(p.n)}</h2><div class="m" style="color:var(--soft);margin-top:4px">Postuló el ${esc(p.fecha)}</div></div><button class="x" id="cls" aria-label="Cerrar">×</button></div>
+ $("side").innerHTML=`<div class="top"><div><h2 id="dn">${esc(p.n)}</h2><div class="m" style="color:var(--soft);margin-top:4px">Postuló el ${esc(p.fecha)}</div></div><button class="x" id="cls" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="display:block"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
  ${sel(p)}
  <dl class="dl">${[["Correo",p.mail],["Teléfono",p.tel],["País",p.pais],["Universidad",p.uni],["¿EUNACOM aprobado?",p.eu],...(p.cuando?[["Piensa rendirlo",p.cuando]]:[]),["Edad",p.edad+" años"],["Ciudad",p.ciudad],["Turnos que puede tomar",p.tur]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`;
  $("shade").hidden=false;$("cls").focus();
